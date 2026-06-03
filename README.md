@@ -1,23 +1,26 @@
 # 🤖 Chatbot Akademik RAG - Sistem Cerdas
 
-Repositori ini berisi proyek Ujian Akhir Semester (UAS) mata kuliah Sistem Cerdas. Proyek ini adalah sebuah Asisten Cerdas (Chatbot) Akademik untuk mahasiswa Sistem Informasi yang dibangun menggunakan arsitektur **Retrieval-Augmented Generation (RAG)**. 
+Repositori ini berisi proyek Ujian Akhir Semester (UAS) mata kuliah Sistem Cerdas. Proyek ini adalah sebuah Asisten Cerdas (Chatbot) Akademik untuk mahasiswa Sistem Informasi yang dibangun menggunakan arsitektur **Retrieval-Augmented Generation (RAG)**.
 
 Chatbot ini dirancang untuk menjawab pertanyaan seputar jadwal akademik, aturan pengisian KRS, panduan skripsi, hingga regulasi magang secara cepat, akurat, dan faktual berdasarkan dokumen resmi kampus.
 
 ## ✨ Fitur Utama
-* **Anti-Halusinasi**: Chatbot hanya akan menjawab berdasarkan konteks yang ada di dalam buku pedoman resmi. Jika informasi tidak ditemukan, bot akan merespons dengan jujur.
-* **Pencarian Cerdas (Semantic Search)**: Menggunakan model *Embedding* Multilingual untuk memahami makna dari pertanyaan berbahasa Indonesia, bukan sekadar mencocokkan kata kunci.
-* **Sitasi Transparan**: Setiap jawaban yang diberikan akan menyertakan sumber referensi (nomor halaman dan kutipan asli) dari dokumen PDF terkait.
-* **Local Vector Database**: Dokumen diproses dan disimpan secara luring (*offline*) menggunakan FAISS untuk mempercepat waktu respons dan menghemat biaya API.
+
+- **Anti-Halusinasi**: Chatbot hanya akan menjawab berdasarkan konteks yang ada di dalam buku pedoman resmi. Jika informasi tidak ditemukan, bot akan merespons dengan jujur.
+- **Pencarian Cerdas (Semantic Search)**: Menggunakan model _Embedding_ Multilingual untuk memahami makna dari pertanyaan berbahasa Indonesia, bukan sekadar mencocokkan kata kunci.
+- **Sitasi Transparan**: Setiap jawaban yang diberikan akan menyertakan sumber referensi (nomor halaman dan kutipan asli) dari dokumen PDF terkait.
+- **Local Vector Database**: Dokumen diproses dan disimpan secara luring (_offline_) menggunakan FAISS untuk mempercepat waktu respons dan menghemat biaya API.
 
 ## 🛠️ Teknologi yang Digunakan
-* **Bahasa Pemrograman**: Python 3
-* **LLM**: Google Gemini API (`gemini-2.5-flash`)
-* **Embedding Model**: HuggingFace (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`)
-* **Vector Store**: FAISS (Facebook AI Similarity Search)
-* **Framework**: LangChain
+
+- **Bahasa Pemrograman**: Python 3
+- **LLM**: Google Gemini API (`gemini-2.5-flash`)
+- **Embedding Model**: HuggingFace (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`)
+- **Vector Store**: FAISS (Facebook AI Similarity Search)
+- **Framework**: LangChain
 
 ## 📁 Struktur Direktori
+
 ```text
 CHATBOTAKADEMIK/
 │
@@ -98,8 +101,8 @@ python ingest_data.py
 
 ⚠️ **Penting:**
 
-* Hanya perlu dijalankan sekali di awal
-* Jalankan ulang jika ada perubahan/penambahan file PDF di folder `data/`
+- Hanya perlu dijalankan sekali di awal
+- Jalankan ulang jika ada perubahan/penambahan file PDF di folder `data/`
 
 ---
 
@@ -115,10 +118,10 @@ python chatbot.py
 
 ## 🧠 Teknologi yang Digunakan
 
-* LangChain
-* FAISS (Vector Database)
-* Google Gemini API
-* Python
+- LangChain
+- FAISS (Vector Database)
+- Google Gemini API
+- Python
 
 ---
 
