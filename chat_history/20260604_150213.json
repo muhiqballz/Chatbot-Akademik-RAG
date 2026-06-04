@@ -1,0 +1,22 @@
+[
+  {
+    "role": "user",
+    "content": "Kapan batas akhir pengisian KRS Semester Genap 2025/2026?"
+  },
+  {
+    "role": "assistant",
+    "content": "Halo! Batas akhir pengisian KRS Semester Genap 2025/2026 adalah tanggal 1 Februari 2026.",
+    "sources": [
+      "- **Kalender Akademik Universitas Singaperbangsa Karawang UNSIKA Tahun Akademik 2025 2026.txt**\n> *\"============================================================ PRASYARAT SEMESTER GASAL 2025/2026 ========================...\"*",
+      "- **Panduan Magang SI Unsika 2024 RAG.txt**\n> *\"-------------------------------------------------------------------------------- KETENTUAN KONVERSI 20 SKS PADA MAGANG M...\"*",
+      "- **Kalender Akademik Universitas Singaperbangsa Karawang UNSIKA Tahun Akademik 2025 2026.txt**\n> *\"KALENDER AKADEMIK UNIVERSITAS SINGAPERBANGSA KARAWANG (UNSIKA) TAHUN AKADEMIK 2025/2026  ===============================...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika 2023 RAG.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika 2023 RAG.txt**\n> *\"3. YUDISIUM    - Deskripsi: Proses penetapan nilai kelulusan akhir resmi mahasiswa dari seluruh rangkaian proses akademi...\"*",
+      "- **Panduan Magang SI Unsika 2024 RAG.txt**\n> *\"B. ASPEK ISI Format penulisan isi laporan disesuaikan secara rigid berdasarkan klasifikasi aktivitas magang yang dipilih...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "Bagaimana format laporan magang yang harus dikumpulkan?"
+  }
+]

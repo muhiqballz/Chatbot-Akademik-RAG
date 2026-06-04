@@ -1,7 +1,6 @@
 import streamlit as st
 import os
 import json
-import shutil
 from datetime import datetime
 from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -12,414 +11,579 @@ from langchain_classic.chains.combine_documents import create_stuff_documents_ch
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage
 
-# --- 1. Konfigurasi Halaman Tampilan Web ---
+# ─────────────────────────────────────────────
+# 1. PAGE CONFIG
+# ─────────────────────────────────────────────
 st.set_page_config(
-    page_title="Chatbot Akademik RAG",
-    page_icon="🤖",
+    page_title="Chatbot Akademik Fasilkom",
+    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# --- 2. Custom CSS untuk Styling Modern (Dark Mode Compatible) ---
+# ─────────────────────────────────────────────
+# 2. GLOBAL CSS
+# ─────────────────────────────────────────────
 st.markdown("""
 <style>
-    /* Light Mode */
-    @media (prefers-color-scheme: light) {
-        .main, [data-testid="stAppViewContainer"] { background-color: #ffffff; }
-        [data-testid="stSidebar"] { background-color: #ffffff; border-right: 1px solid #e5e7eb; }
-        [data-testid="stSidebar"] * { color: #1f2937; }
-        .stChatInputContainer { background-color: #ffffff; border-top: 1px solid #d1d5db; }
-        .streamlit-expanderHeader { background-color: #f5f5f5; }
-        .stButton button { color: #1f2937; }
-        .stMarkdownContainer * { color: #1f2937; }
-    }
-    
-    /* Dark Mode */
-    @media (prefers-color-scheme: dark) {
-        .main, [data-testid="stAppViewContainer"] { background-color: #0d1117; }
-        [data-testid="stSidebar"] { background-color: #1a1f2e; border-right: 1px solid #30363d; }
-        [data-testid="stSidebar"] * { color: #e0e6ed !important; }
-        .stChatInputContainer { background-color: #0d1117; border-top: 1px solid #30363d; }
-        .streamlit-expanderHeader { background-color: #21262d; }
-        .stButton button { background-color: #21262d; color: #e0e6ed; }
-        .stButton button:hover { background-color: #10a37f; color: white; }
-        .stMarkdownContainer * { color: #e0e6ed !important; }
-    }
-    
-    /* Universal Styling */
-    [data-testid="stAppViewContainer"] { padding-top: 2rem; }
-    
-    .stButton button {
-        border-radius: 8px;
-        font-weight: 600;
-        transition: all 0.2s;
-    }
-    
-    .stButton button:hover {
-        background-color: #10a37f;
-        color: white;
-    }
-    
-    .stDivider { margin: 1rem 0; }
-    
-    .streamlit-expanderHeader {
-        border-radius: 8px;
-        padding: 12px;
-        cursor: pointer;
-    }
-    
-    .stAlert { border-radius: 8px; }
-    
-    /* Chat Container */
-    .chat-container {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        max-width: 900px;
-        margin: 0 auto;
-    }
-    
-    /* User & Assistant Messages */
-    .user-message { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
-    .user-message-content {
-        background-color: #10a37f;
-        color: white;
-        padding: 12px 16px;
-        border-radius: 18px;
-        max-width: 70%;
-        word-wrap: break-word;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-    }
-    
-    .assistant-message { display: flex; justify-content: flex-start; margin-bottom: 1rem; }
-    
-    @media (prefers-color-scheme: light) {
-        .assistant-message-content {
-            background-color: #f7f7f7;
-            color: #333;
-            padding: 12px 16px;
-            border-radius: 18px;
-            max-width: 70%;
-            word-wrap: break-word;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-        }
-    }
-    
-    @media (prefers-color-scheme: dark) {
-        .assistant-message-content {
-            background-color: #21262d;
-            color: #e0e6ed;
-            padding: 12px 16px;
-            border-radius: 18px;
-            max-width: 70%;
-            word-wrap: break-word;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-        }
-    }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&display=swap');
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, [data-testid="stAppViewContainer"], .main {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    background: #0b0919 !important;
+    color: #e2d9f3 !important;
+}
+[data-testid="stAppViewContainer"] > .main { padding-top: 0 !important; }
+[data-testid="stMain"] > .block-container { padding: 1.5rem 2.5rem 2rem !important; max-width: 860px; }
+
+/* ── SIDEBAR ── */
+[data-testid="stSidebar"] {
+    background: #0d0b1e !important;
+    border-right: 1px solid rgba(139,92,246,0.2) !important;
+}
+[data-testid="stSidebar"] > div { padding: 1.2rem 1rem !important; }
+[data-testid="stSidebar"] * { color: #cbb8f5 !important; }
+
+/* ── SIDEBAR BRAND ── */
+.sb-brand { display:flex; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid rgba(139,92,246,0.2); margin-bottom:14px; }
+.sb-brand-icon { font-size:1.6rem; line-height:1; }
+.sb-brand-text { font-size:1.05rem; font-weight:800; background:linear-gradient(90deg,#a78bfa,#67e8f9); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.sb-online { display:inline-flex; align-items:center; gap:5px; background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); border-radius:999px; padding:2px 9px; font-size:0.72rem; font-weight:600; color:#34d399 !important; margin-top:4px; }
+.sb-dot { width:6px; height:6px; border-radius:50%; background:#34d399; display:inline-block; animation:pulse 1.8s infinite; }
+
+/* ── SIDEBAR SECTION LABEL ── */
+.sb-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#6d5a9c !important; margin:14px 0 6px; }
+
+/* ── SIDEBAR TOPIC PILLS ── */
+.sb-topics { display:flex; flex-direction:column; gap:4px; margin-bottom:4px; }
+.sb-topic { display:flex; align-items:center; gap:8px; background:rgba(139,92,246,0.08); border:1px solid rgba(139,92,246,0.18); border-radius:8px; padding:6px 10px; font-size:0.8rem; color:#c4b5fd !important; }
+.sb-topic-icon { font-size:0.9rem; flex-shrink:0; }
+
+/* ── SIDEBAR BUTTONS ── */
+.stButton > button {
+    font-family:'Plus Jakarta Sans',sans-serif !important;
+    background:rgba(139,92,246,0.12) !important;
+    border:1px solid rgba(139,92,246,0.3) !important;
+    color:#c4b5fd !important;
+    border-radius:9px !important;
+    font-weight:600 !important;
+    font-size:0.8rem !important;
+    transition:all 0.2s ease !important;
+    padding:6px 12px !important;
+}
+.stButton > button:hover {
+    background:rgba(139,92,246,0.28) !important;
+    border-color:#a78bfa !important;
+    color:#fff !important;
+    transform:translateY(-1px) !important;
+    box-shadow:0 4px 14px rgba(139,92,246,0.25) !important;
+}
+/* delete chat button — small icon style */
+.del-btn > div > button {
+    padding:4px 8px !important;
+    background:rgba(239,68,68,0.08) !important;
+    border-color:rgba(239,68,68,0.25) !important;
+    color:#f87171 !important;
+    border-radius:7px !important;
+    font-size:0.75rem !important;
+    min-height:unset !important;
+    line-height:1 !important;
+}
+.del-btn > div > button:hover {
+    background:rgba(239,68,68,0.2) !important;
+    border-color:#f87171 !important;
+    color:#fff !important;
+    transform:none !important;
+    box-shadow:none !important;
+}
+
+/* history chat item — compact, no gap */
+.hist-btn > div > button {
+    text-align:left !important;
+    background:transparent !important;
+    border:none !important;
+    border-left:2px solid rgba(139,92,246,0.2) !important;
+    color:#9d88cc !important;
+    font-size:0.76rem !important;
+    padding:4px 8px !important;
+    line-height:1.3 !important;
+    border-radius:0 6px 6px 0 !important;
+    margin:0 !important;
+}
+.hist-btn > div > button:hover {
+    background:rgba(139,92,246,0.1) !important;
+    border-left-color:#a78bfa !important;
+    color:#e2d9f3 !important;
+    transform:none !important;
+    box-shadow:none !important;
+}
+/* remove gap between history rows */
+[data-testid="stSidebar"] .stHorizontalBlock { gap:4px !important; margin-bottom:2px !important; }
+[data-testid="stSidebar"] [data-testid="column"] { padding:0 !important; }
+
+/* ── DIVIDER ── */
+hr { border-color:rgba(139,92,246,0.18) !important; margin:10px 0 !important; }
+
+/* ── MAIN HEADER ── */
+.main-header { text-align:center; padding:1.8rem 0 0.4rem; }
+.main-header h1 { font-size:1.85rem; font-weight:800; letter-spacing:-0.5px; background:linear-gradient(100deg,#a78bfa 0%,#67e8f9 55%,#6ee7b7 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:0 0 6px; }
+.main-header p { color:#6b7a99; font-size:0.85rem; margin:0; }
+
+/* ── WELCOME CARD ── */
+.welcome-card { background:rgba(139,92,246,0.07); border:1px solid rgba(139,92,246,0.18); border-radius:18px; padding:1.8rem 2rem; text-align:center; margin:1.2rem 0; }
+.welcome-card h3 { color:#c4b5fd; font-size:1.25rem; font-weight:700; margin:0 0 6px; }
+.welcome-card p { color:#7b8eb3; font-size:0.85rem; margin:0 0 1.2rem; }
+.chip-row { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+.chip { background:rgba(139,92,246,0.13); border:1px solid rgba(139,92,246,0.3); border-radius:999px; padding:4px 13px; color:#c4b5fd; font-size:0.78rem; font-weight:500; }
+
+/* ── SUGGEST SECTION ── */
+.suggest-title { font-size:0.67rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:#4d3d7a; margin:1rem 0 6px; }
+/* suggest buttons: minimal pill-like, single line */
+.sug-btn > div > button {
+    text-align:left !important;
+    background:transparent !important;
+    border:1px solid rgba(139,92,246,0.2) !important;
+    color:#9d88cc !important;
+    border-radius:8px !important;
+    font-size:0.79rem !important;
+    font-weight:500 !important;
+    padding:7px 12px !important;
+    line-height:1.35 !important;
+    white-space:normal !important;
+    height:auto !important;
+    min-height:unset !important;
+    transition:all 0.18s ease !important;
+}
+.sug-btn > div > button:hover {
+    background:rgba(139,92,246,0.1) !important;
+    border-color:rgba(139,92,246,0.5) !important;
+    color:#e2d9f3 !important;
+    transform:none !important;
+    box-shadow:none !important;
+}
+/* tighten column gaps inside suggest grid */
+.sug-grid [data-testid="column"] { padding:0 3px !important; }
+.sug-grid { margin-bottom:0.5rem; }
+
+/* ── CHAT MESSAGES ── */
+[data-testid="stChatMessage"] { background:transparent !important; padding:0.2rem 0 !important; }
+
+/* user bubble */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) .stMarkdown p,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) .stMarkdown {
+    background:linear-gradient(135deg,#6d28d9,#4338ca) !important;
+    color:#fff !important;
+    border-radius:16px 16px 4px 16px !important;
+    padding:11px 15px !important;
+    display:inline-block !important;
+    max-width:82% !important;
+}
+
+/* assistant bubble area */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
+    background:rgba(139,92,246,0.05) !important;
+    border:1px solid rgba(139,92,246,0.12) !important;
+    border-radius:14px !important;
+    padding:14px 16px !important;
+    margin:6px 0 !important;
+}
+
+/* ── EXPANDER ── */
+[data-testid="stExpander"] > details > summary {
+    background:rgba(139,92,246,0.08) !important;
+    border:1px solid rgba(139,92,246,0.2) !important;
+    border-radius:9px !important;
+    color:#a78bfa !important;
+    font-size:0.8rem !important;
+    padding:8px 12px !important;
+}
+[data-testid="stExpander"] > details > div {
+    background:rgba(11,9,25,0.7) !important;
+    border:1px solid rgba(139,92,246,0.15) !important;
+    border-top:none !important;
+    border-radius:0 0 9px 9px !important;
+    padding:10px 14px !important;
+}
+
+/* ── CHAT INPUT ── */
+[data-testid="stChatInput"] textarea {
+    font-family:'Plus Jakarta Sans',sans-serif !important;
+    color:#e2d9f3 !important;
+    background:rgba(139,92,246,0.06) !important;
+    border:1px solid rgba(139,92,246,0.3) !important;
+    border-radius:14px !important;
+}
+[data-testid="stChatInput"]:focus-within textarea {
+    border-color:#a78bfa !important;
+    box-shadow:0 0 0 3px rgba(167,139,250,0.12) !important;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(139,92,246,0.35); border-radius:99px; }
+
+/* ── ANIMATIONS ── */
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.anim-up { animation:fadeUp 0.5s ease both; }
 </style>
 """, unsafe_allow_html=True)
 
-# --- 2. Load Model & Database (Di-cache agar web tidak lambat saat di-refresh) ---
+# ─────────────────────────────────────────────
+# 3. RECOMMENDED QUESTIONS (berdasarkan dokumen sumber)
+# ─────────────────────────────────────────────
+# Setiap topik punya 4 pertanyaan; ditampilkan 4 secara acak per konteks
+QUESTIONS_BY_TOPIC = {
+    "kalender": [
+        "Kapan batas akhir pengisian KRS Semester Genap 2025/2026?",
+        "Kapan jadwal UTS dan UAS Semester Gasal 2025/2026?",
+        "Kapan awal perkuliahan Semester Gasal 2025/2026?",
+        "Kapan batas akhir pengajuan cuti akademik Semester Genap 2025/2026?",
+    ],
+    "magang": [
+        "Apa saja syarat dan prosedur pendaftaran magang SI Unsika?",
+        "Bagaimana format laporan magang yang harus dikumpulkan?",
+        "Berapa lama durasi magang yang diwajibkan?",
+        "Siapa yang bisa menjadi pembimbing magang dari kampus?",
+    ],
+    "ta": [
+        "Apa saja persyaratan untuk mengajukan Tugas Akhir di Fasilkom?",
+        "Bagaimana prosedur pengajuan judul dan pembimbing Tugas Akhir?",
+        "Apa format penulisan laporan Tugas Akhir Fasilkom Unsika?",
+        "Berapa SKS minimum untuk bisa mengambil Tugas Akhir?",
+    ],
+    "dosen": [
+        "Siapa dosen Fasilkom Unsika beserta nomor teleponnya?",
+        "Bagaimana cara menghubungi dosen pembimbing akademik?",
+        "Siapa saja dosen yang mengajar mata kuliah Machine Learning?",
+        "Dosen mana yang mengajar Rekayasa Perangkat Lunak?",
+    ],
+}
+
+# Flat list urutan default (welcome screen): 1 dari tiap topik
+RECOMMENDED_QUESTIONS = [
+    QUESTIONS_BY_TOPIC["kalender"][0],
+    QUESTIONS_BY_TOPIC["magang"][0],
+    QUESTIONS_BY_TOPIC["ta"][0],
+    QUESTIONS_BY_TOPIC["dosen"][0],
+]
+
+# Pool semua pertanyaan untuk followup acak
+ALL_QUESTIONS = [q for qs in QUESTIONS_BY_TOPIC.values() for q in qs]
+
+# ─────────────────────────────────────────────
+# 4. LOAD MODEL (cached)
+# ─────────────────────────────────────────────
 @st.cache_resource
 def load_knowledge_base():
     load_dotenv()
     if not os.getenv("GEMINI_API_KEY"):
         st.error("❌ GEMINI_API_KEY tidak ditemukan di .env!")
         st.stop()
-
     if not os.path.exists("vectorstore/faiss_index"):
-        st.error("❌ Vectorstore belum ada! Jalankan dulu di terminal: `python ingest_data.py`")
+        st.error("❌ Vectorstore belum ada! Jalankan: `python ingest_data.py`")
         st.stop()
 
-    # Load Embeddings & FAISS
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
-    vectorstore = FAISS.load_local("vectorstore/faiss_index", embeddings, allow_dangerous_deserialization=True)
-    
-    # MENGGUNAKAN MMR: Mengambil sampel topik yang bervariasi agar dokumen jadwal tidak tertutup dokumen besar
+    embeddings = HuggingFaceEmbeddings(
+        model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    )
+    vectorstore = FAISS.load_local(
+        "vectorstore/faiss_index", embeddings, allow_dangerous_deserialization=True
+    )
     retriever = vectorstore.as_retriever(search_type="similarity", search_kwargs={"k": 10})
-
-    # Load LLM Google Gemini
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 
-    # --- KONTEKS CONVERSATION MEMORY ---
-    # Prompt untuk merumuskan ulang pertanyaan berdasarkan chat history agar pencarian dokumen (.txt) akurat
-    contextualize_q_system_prompt = (
-        "Mengingat riwayat obrolan dan pertanyaan terbaru pengguna "
-        "yang mungkin merujuk pada konteks dalam riwayat obrolan tersebut, "
-        "formulasikan pertanyaan yang mandiri (standalone question) yang dapat dipahami "
-        "tanpa melihat riwayat obrolan. JANGAN menjawab pertanyaan tersebut, "
-        "cukup formulasikan ulang jika perlu, jika tidak biarkan seperti aslinya."
-    )
-    contextualize_q_prompt = ChatPromptTemplate.from_messages([
-        ("system", contextualize_q_system_prompt),
+    ctx_prompt = ChatPromptTemplate.from_messages([
+        ("system",
+         "Mengingat riwayat obrolan dan pertanyaan terbaru pengguna yang mungkin merujuk "
+         "pada konteks dalam riwayat obrolan tersebut, formulasikan pertanyaan mandiri "
+         "(standalone question). JANGAN menjawab, cukup formulasikan ulang jika perlu."),
         MessagesPlaceholder("chat_history"),
         ("human", "{input}"),
     ])
-    
-    # Membuat retriever yang peka terhadap riwayat obrolan
-    history_aware_retriever = create_history_aware_retriever(
-        llm, retriever, contextualize_q_prompt
-    )
-
-    # Prompt Sistem Ketat Anti-Halusinasi
-    system_prompt = (
-        "Kamu adalah asisten akademik kampus yang sangat cerdas dan ramah. "
-        "Gunakan HANYA potongan konteks dokumen berikut untuk menjawab pertanyaan mahasiswa. "
-        "Jika jawabannya tidak ada di dalam konteks, katakan dengan jujur: "
-        "'Maaf, saya tidak menemukan informasi tersebut di dalam buku pedoman kampus.' "
-        "Jangan pernah mengarang jawaban dari luar dokumen.\n\n"
-        "Konieks Dokumen:\n{context}"
-    )
+    history_aware_retriever = create_history_aware_retriever(llm, retriever, ctx_prompt)
 
     qa_prompt = ChatPromptTemplate.from_messages([
-        ("system", system_prompt),
+        ("system",
+         "Kamu adalah asisten akademik kampus yang cerdas dan ramah. "
+         "Gunakan HANYA potongan konteks dokumen berikut untuk menjawab pertanyaan mahasiswa. "
+         "Jika tidak ada di konteks, katakan: "
+         "'Maaf, saya tidak menemukan informasi tersebut di dalam buku pedoman kampus.' "
+         "Jangan mengarang jawaban dari luar dokumen.\n\nKonteks Dokumen:\n{context}"),
         MessagesPlaceholder("chat_history"),
         ("human", "{input}"),
     ])
-
-    question_answer_chain = create_stuff_documents_chain(llm, qa_prompt)
-    
-    # Gabungkan menjadi RAG Chain utuh yang mendukung memori dan dokumen .txt
-    rag_chain = create_retrieval_chain(history_aware_retriever, question_answer_chain)
+    rag_chain = create_retrieval_chain(
+        history_aware_retriever,
+        create_stuff_documents_chain(llm, qa_prompt)
+    )
     return rag_chain
 
-# Panggil fungsi load database dan model
 rag_chain = load_knowledge_base()
 
-# --- 3. Fungsi untuk Menyimpan & Load Chat History ---
-CHAT_HISTORY_DIR = "chat_history"
-os.makedirs(CHAT_HISTORY_DIR, exist_ok=True)
-
-def get_chat_id():
-    """Generate or get current chat ID"""
-    if "chat_id" not in st.session_state:
-        st.session_state.chat_id = None
-    return st.session_state.chat_id
+# ─────────────────────────────────────────────
+# 5. CHAT PERSISTENCE HELPERS
+# ─────────────────────────────────────────────
+CHAT_DIR = "chat_history"
+os.makedirs(CHAT_DIR, exist_ok=True)
 
 def save_chat(chat_id, messages):
-    """Simpan chat ke file JSON"""
     if not messages or not chat_id:
         return
-    file_path = os.path.join(CHAT_HISTORY_DIR, f"{chat_id}.json")
-    with open(file_path, "w", encoding="utf-8") as f:
+    with open(os.path.join(CHAT_DIR, f"{chat_id}.json"), "w", encoding="utf-8") as f:
         json.dump(messages, f, ensure_ascii=False, indent=2)
 
 def load_chat(chat_id):
-    """Load chat dari file JSON"""
-    file_path = os.path.join(CHAT_HISTORY_DIR, f"{chat_id}.json")
-    if os.path.exists(file_path):
-        with open(file_path, "r", encoding="utf-8") as f:
+    path = os.path.join(CHAT_DIR, f"{chat_id}.json")
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
     return []
 
 def get_all_chats():
-    """Dapatkan daftar semua chat yang disimpan"""
-    if not os.path.exists(CHAT_HISTORY_DIR):
-        return []
     chats = []
-    for filename in sorted(os.listdir(CHAT_HISTORY_DIR), reverse=True):
-        if filename.endswith(".json"):
-            chat_id = filename[:-5]
-            file_path = os.path.join(CHAT_HISTORY_DIR, filename)
-            try:
-                with open(file_path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                if data:
-                    preview = data[0]["content"][:50] if data else "Chat Kosong"
-                    timestamp = datetime.fromtimestamp(os.path.getmtime(file_path))
-                    chats.append({
-                        "id": chat_id,
-                        "preview": preview,
-                        "timestamp": timestamp.strftime("%d/%m/%Y %H:%M"),
-                        "count": len(data)
-                    })
-            except:
-                pass
+    for fn in sorted(os.listdir(CHAT_DIR), reverse=True):
+        if not fn.endswith(".json"):
+            continue
+        cid = fn[:-5]
+        path = os.path.join(CHAT_DIR, fn)
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if data:
+                ts = datetime.fromtimestamp(os.path.getmtime(path)).strftime("%d/%m %H:%M")
+                chats.append({"id": cid, "preview": data[0]["content"][:40], "ts": ts, "n": len(data)})
+        except:
+            pass
     return chats
 
 def delete_chat(chat_id):
-    """Hapus chat dari file"""
-    file_path = os.path.join(CHAT_HISTORY_DIR, f"{chat_id}.json")
-    if os.path.exists(file_path):
-        os.remove(file_path)
+    path = os.path.join(CHAT_DIR, f"{chat_id}.json")
+    if os.path.exists(path):
+        os.remove(path)
 
-# --- 4. Memori Obrolan (Session State) ---
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-if "chat_id" not in st.session_state:
-    st.session_state.chat_id = None
+# ─────────────────────────────────────────────
+# 6. SESSION STATE INIT
+# ─────────────────────────────────────────────
+for k, v in [("messages", []), ("chat_id", None), ("pending_q", None)]:
+    if k not in st.session_state:
+        st.session_state[k] = v
 
-# --- 5. SIDEBAR: Menu & Settings ---
+# ─────────────────────────────────────────────
+# 7. SIDEBAR
+# ─────────────────────────────────────────────
 with st.sidebar:
-    st.markdown("## 📚 Chatbot Akademik")
-    st.markdown("---")
-    
-    # Tombol New Chat
-    col1, col2 = st.columns(2)
-    with col1:
-        if st.button("➕ Chat Baru", use_container_width=True):
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            st.session_state.chat_id = timestamp
+    # Brand
+    st.markdown("""
+    <div class="sb-brand">
+        <span class="sb-brand-icon">🎓</span>
+        <div>
+            <div class="sb-brand-text">Chatbot Akademik</div>
+            <span class="sb-online"><span class="sb-dot"></span>&nbsp;Online</span>
+        </div>
+    </div>""", unsafe_allow_html=True)
+
+    # Action buttons
+    c1, c2 = st.columns(2)
+    with c1:
+        if st.button("＋ Chat Baru", use_container_width=True):
+            st.session_state.chat_id = datetime.now().strftime("%Y%m%d_%H%M%S")
             st.session_state.messages = []
             st.rerun()
-    
-    with col2:
-        if st.button("🗑️ Hapus", use_container_width=True):
+    with c2:
+        if st.button("✕ Hapus", use_container_width=True):
             if st.session_state.chat_id:
                 delete_chat(st.session_state.chat_id)
             st.session_state.messages = []
             st.session_state.chat_id = None
-            st.success("Chat dihapus!")
             st.rerun()
-    
-    st.markdown("---")
-    
-    # Info tentang Chat
-    st.markdown("### 📖 Tentang")
-    st.info(
-        "🤖 Asisten akademik kampus yang cerdas dan ramah.\n\n"
-        "Tanyakan tentang:\n"
-        "- 📋 Pedoman akademik\n"
-        "- 📅 Jadwal kelas\n"
-        "- 🏢 Panduan magang\n"
-        "- 👨‍🏫 Informasi dosen\n"
-        "- 📝 Panduan Tugas Akhir"
-    )
-    
-    st.markdown("---")
-    
-    # Riwayat Chat Lama
-    st.markdown("### 📜 Riwayat Chat")
+
+    # Topics
+    st.markdown('<div class="sb-label">📌 Dokumen Tersedia</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="sb-topics">
+        <div class="sb-topic"><span class="sb-topic-icon">📅</span> Kalender Akademik 2025/2026</div>
+        <div class="sb-topic"><span class="sb-topic-icon">🏢</span> Panduan Magang SI</div>
+        <div class="sb-topic"><span class="sb-topic-icon">📝</span> Panduan Tugas Akhir</div>
+        <div class="sb-topic"><span class="sb-topic-icon">👨‍🏫</span> Daftar Dosen Fasilkom</div>
+        <div class="sb-topic"><span class="sb-topic-icon">🗓️</span> Jadwal Kelas Fasilkom</div>
+    </div>""", unsafe_allow_html=True)
+
+    st.divider()
+
+    # Chat history
+    st.markdown('<div class="sb-label">📜 Riwayat Chat</div>', unsafe_allow_html=True)
     all_chats = get_all_chats()
-    
     if all_chats:
         for chat in all_chats:
-            col1, col2 = st.columns([5, 1])
-            with col1:
-                if st.button(
-                    f"📝 {chat['preview']}...\n_{chat['timestamp']}_",
-                    key=f"load_{chat['id']}",
-                    use_container_width=True
-                ):
-                    st.session_state.chat_id = chat['id']
-                    st.session_state.messages = load_chat(chat['id'])
+            active = st.session_state.chat_id == chat["id"]
+            rc1, rc2 = st.columns([6, 1])
+            with rc1:
+                prefix = "▶ " if active else ""
+                label = f"{prefix}{chat['preview']}…"
+                st.markdown('<div class="hist-btn">', unsafe_allow_html=True)
+                if st.button(label, key=f"h_{chat['id']}", use_container_width=True,
+                             help=f"{chat['ts']} · {chat['n']} pesan"):
+                    st.session_state.chat_id = chat["id"]
+                    st.session_state.messages = load_chat(chat["id"])
                     st.rerun()
-            with col2:
-                if st.button("🗑️", key=f"del_{chat['id']}"):
-                    delete_chat(chat['id'])
+                st.markdown('</div>', unsafe_allow_html=True)
+            with rc2:
+                st.markdown('<div class="del-btn">', unsafe_allow_html=True)
+                if st.button("✕", key=f"d_{chat['id']}"):
+                    delete_chat(chat["id"])
+                    if st.session_state.chat_id == chat["id"]:
+                        st.session_state.messages = []
+                        st.session_state.chat_id = None
                     st.rerun()
+                st.markdown('</div>', unsafe_allow_html=True)
     else:
-        st.caption("💭 Belum ada riwayat chat")
-    
-    st.markdown("---")
-    st.caption("Chat otomatis tersimpan & dapat dimuat kembali")
+        st.markdown("<p style='color:#3d3558;font-size:0.8rem;'>Belum ada riwayat chat</p>",
+                    unsafe_allow_html=True)
 
-# --- 5. MAIN AREA: Chat Display & Input ---
-st.markdown("### 🤖 Chatbot Akademik Fasilkom")
-st.markdown("Tanyakan apa saja seputar pedoman akademik, jadwal kelas, panduan magang, atau informasi dosen")
-st.divider()
+    st.divider()
+    st.markdown("<p style='color:#3d3558;font-size:0.72rem;text-align:center;'>💾 Chat tersimpan otomatis</p>",
+                unsafe_allow_html=True)
 
-# Container untuk chat messages
-chat_container = st.container()
+# ─────────────────────────────────────────────
+# 8. SUGGEST HELPER
+# ─────────────────────────────────────────────
+def show_suggestions(ctx="welcome"):
+    import random
+    if ctx == "welcome":
+        qs = RECOMMENDED_QUESTIONS  # already 4
+    else:
+        # exclude questions already asked
+        asked = {m["content"] for m in st.session_state.messages if m["role"] == "user"}
+        pool = [q for q in ALL_QUESTIONS if q not in asked]
+        if len(pool) < 4:
+            pool = ALL_QUESTIONS
+        qs = random.sample(pool, 4)
 
-with chat_container:
+    title = "Coba tanyakan" if ctx == "welcome" else "Pertanyaan lanjutan"
+    st.markdown(f'<div class="suggest-title">{title}</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sug-grid">', unsafe_allow_html=True)
+    cols = st.columns(2)
+    for i, q in enumerate(qs):
+        with cols[i % 2]:
+            st.markdown('<div class="sug-btn">', unsafe_allow_html=True)
+            if st.button(q, key=f"sq_{ctx}_{i}_{q[:12]}"):
+                st.session_state.pending_q = q
+                st.rerun()
+            st.markdown('</div>', unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+# ─────────────────────────────────────────────
+# 9. MAIN AREA
+# ─────────────────────────────────────────────
+st.markdown("""
+<div class="main-header anim-up">
+    <h1>🎓 Asisten Akademik Fasilkom</h1>
+    <p>Jawaban berdasarkan dokumen resmi · Pedoman akademik · Jadwal · Magang · Dosen</p>
+</div>
+""", unsafe_allow_html=True)
+
+chat_area = st.container()
+
+with chat_area:
     if not st.session_state.messages:
         st.markdown("""
-        <div style='text-align: center; padding: 2rem; color: #999;'>
-            <h3>👋 Selamat Datang!</h3>
-            <p>Mulai percakapan dengan bertanya tentang hal-hal akademis.</p>
-        </div>
-        """, unsafe_allow_html=True)
+        <div class="welcome-card anim-up">
+            <h3>👋 Halo, Mahasiswa!</h3>
+            <p>Saya siap menjawab pertanyaanmu berdasarkan dokumen resmi Fasilkom Unsika.</p>
+            <div class="chip-row">
+                <span class="chip">📅 Kalender Akademik</span>
+                <span class="chip">🏢 Magang SI</span>
+                <span class="chip">📝 Tugas Akhir</span>
+                <span class="chip">👨‍🏫 Dosen</span>
+                <span class="chip">🗓️ Jadwal Kelas</span>
+            </div>
+        </div>""", unsafe_allow_html=True)
+        show_suggestions("welcome")
     else:
-        # Tampilkan riwayat obrolan
         for msg in st.session_state.messages:
-            if msg["role"] == "user":
-                with st.chat_message("user", avatar="👤"):
-                    st.markdown(msg["content"])
-            else:
-                with st.chat_message("assistant", avatar="🤖"):
-                    st.markdown(msg["content"])
-                    if "sources" in msg and msg["sources"]:
-                        with st.expander("📚 Lihat Sumber Sitasi"):
-                            for source in msg["sources"]:
-                                st.markdown(source)
+            avatar = "👤" if msg["role"] == "user" else "🎓"
+            with st.chat_message(msg["role"], avatar=avatar):
+                st.markdown(msg["content"])
+                if msg["role"] == "assistant" and msg.get("sources"):
+                    with st.expander("📚 Lihat Sumber Sitasi"):
+                        for s in msg["sources"]:
+                            st.markdown(s)
 
-# Input pertanyaan di bawah
+        if st.session_state.messages[-1]["role"] == "assistant":
+            st.markdown("<div style='margin-top:4px'></div>", unsafe_allow_html=True)
+            show_suggestions("followup")
+
+# ─────────────────────────────────────────────
+# 10. CHAT INPUT & PROCESSING
+# ─────────────────────────────────────────────
 st.divider()
-if pertanyaan := st.chat_input("💬 Ketik pertanyaan Anda..."):
-    # Generate chat_id jika belum ada
+user_input = st.chat_input("✏️ Ketik pertanyaanmu di sini...")
+
+# Pending from suggestion button
+if st.session_state.pending_q:
+    user_input = st.session_state.pending_q
+    st.session_state.pending_q = None
+
+if user_input:
     if not st.session_state.chat_id:
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        st.session_state.chat_id = timestamp
-    
-    # Tampilkan pertanyaan pengguna
-    st.session_state.messages.append({"role": "user", "content": pertanyaan})
-    
-    # Simpan chat ke file
+        st.session_state.chat_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    st.session_state.messages.append({"role": "user", "content": user_input})
     save_chat(st.session_state.chat_id, st.session_state.messages)
-    
-    # Tampilkan ulang chat dengan pertanyaan baru
-    chat_container.empty()
-    with chat_container:
+
+    # Re-render all messages
+    chat_area.empty()
+    with chat_area:
         for msg in st.session_state.messages:
-            if msg["role"] == "user":
-                with st.chat_message("user", avatar="👤"):
-                    st.markdown(msg["content"])
-            else:
-                with st.chat_message("assistant", avatar="🤖"):
-                    st.markdown(msg["content"])
-                    if "sources" in msg and msg["sources"]:
-                        with st.expander("📚 Lihat Sumber Sitasi"):
-                            for source in msg["sources"]:
-                                st.markdown(source)
+            avatar = "👤" if msg["role"] == "user" else "🎓"
+            with st.chat_message(msg["role"], avatar=avatar):
+                st.markdown(msg["content"])
+                if msg["role"] == "assistant" and msg.get("sources"):
+                    with st.expander("📚 Lihat Sumber Sitasi"):
+                        for s in msg["sources"]:
+                            st.markdown(s)
 
-    # Mempersiapkan format Chat History untuk LangChain
-    chat_history = []
-    for msg in st.session_state.messages[:-1]:
-        if msg["role"] == "user":
-            chat_history.append(HumanMessage(content=msg["content"]))
-        elif msg["role"] == "assistant":
-            chat_history.append(AIMessage(content=msg["content"]))
+    # Build LangChain history
+    history = []
+    for m in st.session_state.messages[:-1]:
+        if m["role"] == "user":
+            history.append(HumanMessage(content=m["content"]))
+        elif m["role"] == "assistant":
+            history.append(AIMessage(content=m["content"]))
 
-    # Proses respon dari AI
-    with chat_container:
-        with st.chat_message("assistant", avatar="🤖"):
-            with st.spinner("⏳ Mencari informasi..."):
+    # AI response
+    with chat_area:
+        with st.chat_message("assistant", avatar="🎓"):
+            with st.spinner("🔍 Mencari di dokumen akademik..."):
                 try:
-                    response = rag_chain.invoke({"input": pertanyaan, "chat_history": chat_history})
-                    jawaban_ai = response["answer"]
-                    
-                    # Tampilkan jawaban
-                    st.markdown(jawaban_ai)
+                    resp = rag_chain.invoke({"input": user_input, "chat_history": history})
+                    answer = resp["answer"]
+                    st.markdown(answer)
 
-                    # Ekstrak sitasi
-                    daftar_sitasi = []
-                    if "context" in response and response["context"]:
-                        file_tercetak = set()
-                        for doc in response["context"]:
-                            nama_file = os.path.basename(doc.metadata.get('source', 'Dokumen Akademik'))
-                            kutipan = doc.page_content[:120].replace('\n', ' ')
-                            teks_sitasi = f"- **Sumber: {nama_file}**\n> *\"{kutipan}...\"*"
-                            
-                            key_check = f"{nama_file}-{kutipan[:30]}"
-                            if key_check not in file_tercetak:
-                                daftar_sitasi.append(teks_sitasi)
-                                file_tercetak.add(key_check)
-                        
-                        if daftar_sitasi:
-                            with st.expander("📚 Lihat Sumber Sitasi"):
-                                for source in daftar_sitasi:
-                                    st.markdown(source)
+                    citations = []
+                    seen = set()
+                    for doc in resp.get("context", []):
+                        fname = os.path.basename(doc.metadata.get("source", "Dokumen Akademik"))
+                        snippet = doc.page_content[:120].replace("\n", " ")
+                        key = f"{fname}-{snippet[:30]}"
+                        if key not in seen:
+                            citations.append(f"- **{fname}**\n> *\"{snippet}...\"*")
+                            seen.add(key)
 
-                    # Simpan ke session
+                    if citations:
+                        with st.expander("📚 Lihat Sumber Sitasi"):
+                            for c in citations:
+                                st.markdown(c)
+
                     st.session_state.messages.append({
-                        "role": "assistant",
-                        "content": jawaban_ai,
-                        "sources": daftar_sitasi
+                        "role": "assistant", "content": answer, "sources": citations
                     })
-                    
-                    # Simpan chat ke file
                     save_chat(st.session_state.chat_id, st.session_state.messages)
+                    st.rerun()
 
                 except Exception as e:
                     st.error(f"❌ Terjadi kesalahan: {e}")
