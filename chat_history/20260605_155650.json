@@ -1,0 +1,136 @@
+[
+  {
+    "role": "user",
+    "content": "kapan jadwal kelas mata kuliah sturuktur data?"
+  },
+  {
+    "role": "assistant",
+    "content": "Berikut adalah jadwal kelas untuk mata kuliah Struktur Data:\n\n*   **Hari:** Senin\n    *   **Jam (Sesi):** Sesi 2 (10.00-12.30)\n    *   **Kelas:** IF-2C\n    *   **Mata Kuliah:** Struktur Data\n    *   **Dosen:** Asep Jamaludin\n    *   **Ruang:** L4 R.76 [IF]\n\n*   **Hari:** Selasa\n    *   **Jam (Sesi):** Sesi 2 (10.00-12.30)\n    *   **Kelas:** IF-2B\n    *   **Mata Kuliah:** Struktur Data\n    *   **Dosen:** Asep Jamaludin\n    *   **Ruang:** L4 R.75 [IF]",
+    "sources": [
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: SEMESTER GENAP 2025/2026. Keterangan: 8-19 Juli 2026 - Konfirmasi dan Entri persyaratan sistem inform...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- 1. Pengajuan Topik: Mahasiswa mengambil...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 4 (14.10-17.30), Kelas: SI-2A, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari RABU SESI 4 (15.00-17.30), Kelas: IF-4C, Mata Kuliah: Analisis Desain Algoritma, Dosen: Intan Purnamasari, R...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- KETENTUAN KONVERSI 20 SKS PADA MAGANG M...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"4. Mahasiswa mengisi KRS sesuai daftar mata kuliah konversi atas persetujuan Dosen Wali.   5. Pelaksanaan: Mengikuti atu...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. DESKRIPSI DAN RUANG LINGKUP Ruang li...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"6. Revisi Proposal: Batas waktu maksimal penyelesaian revisi dan pengumpulan dokumen pasca-sidang adalah 14 hari kerja (...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari KAMIS SESI 3 (12.30-15.00), Kelas: SI-6B, Mata Kuliah: Sistem Cerdas, Dosen: Kamal Prihandani, Ruang: L3 Lab...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: PRASYARAT SEMESTER GASAL 2025/2026. Keterangan: 25 Juli 2025 - Yudisium kedua wisuda periode Septembe...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"1.3 PERSYARATAN AKADEMIK PENYUSUNAN TUGAS AKHIR Mahasiswa yang berhak menyusun tugas akhir wajib memenuhi kriteria berik...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: PENERIMAAN MAHASISWA BARU TAHUN AKADEMIK 2026/2027. Keterangan: 04 Feb - 18 Feb 2026 - Pendaftaran SN...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"2. SEMINAR HASIL PENELITIAN / KOLOKIUM (Bobot Nilai: 60% dari Nilai Akhir Skripsi)    - Deskripsi: Sidang tertutup untuk...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"8. Skema ini TIDAK BISA diambil jika mahasiswa sudah pernah mengikuti program MBKM sebanyak 2 kali. - Alur Prosedur Maga...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 1 (07.30-09.10), Kelas: SI-2C, Mata Kuliah: Belum ditentukan, Dosen: Iwan Ridwan, Ruang: L4 R.75 ...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: MINGGU PERKULIAHAN SEMESTER GASAL 2025/2026. Keterangan: Minggu 2 - 13-17 Oktober 2025 Kategori Kalen...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "kapan utbk dan pengumuman snbt 2026"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, berikut adalah informasi mengenai UTBK dan pengumuman SNBT 2026:\n\n*   **UTBK SNBT 2026:** 23 April - 03 Mei 2026\n*   **Pengumuman SNBT 2026:** 28 Mei 2026",
+    "sources": [
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: PENERIMAAN MAHASISWA BARU TAHUN AKADEMIK 2026/2027. Keterangan: 04 Feb - 18 Feb 2026 - Pendaftaran SN...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: SEMESTER GENAP 2025/2026. Keterangan: 8-19 Juli 2026 - Konfirmasi dan Entri persyaratan sistem inform...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: PRASYARAT SEMESTER GASAL 2025/2026. Keterangan: 25 Juli 2025 - Yudisium kedua wisuda periode Septembe...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: MINGGU PERKULIAHAN SEMESTER GASAL 2025/2026. Keterangan: Minggu 2 - 13-17 Oktober 2025 Kategori Kalen...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"PANDUAN MAGANG SISTEM INFORMASI UNSIKA 2024 FAKULTAS ILMU KOMPUTER - UNIVERSITAS SINGAPERBANGSA KARAWANG  ==============...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. DESKRIPSI DAN RUANG LINGKUP Ruang li...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 1 (07.30-09.10), Kelas: SI-2C, Mata Kuliah: Belum ditentukan, Dosen: Iwan Ridwan, Ruang: L4 R.75 ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"6. Revisi Proposal: Batas waktu maksimal penyelesaian revisi dan pengumpulan dokumen pasca-sidang adalah 14 hari kerja (...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari KAMIS SESI 3 (12.30-15.00), Kelas: SI-6B, Mata Kuliah: Sistem Cerdas, Dosen: Kamal Prihandani, Ruang: L3 Lab...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 4 (14.10-17.30), Kelas: SI-2A, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- KETENTUAN KONVERSI 20 SKS PADA MAGANG M...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari RABU SESI 4 (15.00-17.30), Kelas: IF-4C, Mata Kuliah: Analisis Desain Algoritma, Dosen: Intan Purnamasari, R...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"PANDUAN TUGAS AKHIR FAKULTAS ILMU KOMPUTER UNSIKA 2023 FAKULTAS ILMU KOMPUTER - UNIVERSITAS SINGAPERBANGSA KARAWANG  ===...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SELASA SESI 4 (15.00-17.30), Kelas: SI-4D, Mata Kuliah: Keamanan Sistem Informasi, Dosen: Nono, Ruang: L4 R....\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"B. MAHASISWA KURIKULUM OBE 2024 (ANGKATAN 2024 DAN SETERUSNYA) 1. Kemampuan: Menganalisis, merancang, membuat, dan menge...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "skema atau jenis magang apa saja?"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, skema atau jenis kegiatan magang diklasifikasikan menjadi tiga jenis utama, yaitu:\n\n1.  **Magang Penelitian / Riset**\n    *   Dilakukan di lembaga riset, pusat studi, atau laboratorium kampus/industri.\n    *   Bertujuan memperkuat kemampuan penelitian mahasiswa di bawah bimbingan langsung peneliti ahli.\n    *   Cocok untuk proyek riset berjangka pendek (1-2 semester).\n\n2.  **Magang Implementatif**\n    *   Kegiatan magang yang menghasilkan luaran berupa produk teknologi, sistem, atau perangkat lunak.\n    *   Terdiri atas 4 sub-jenis:\n        *   **Implementatif - Pengembangan:** Membuat perangkat lunak baru menggunakan metodologi ilmiah (misal SDLC) yang telah diuji secara valid.\n        *   **Implementatif - Perancangan:** Membuat purwarupa/prototype software sebagai solusi yang diuji dengan metode pengujian tertentu.\n        *   **Implementatif - Pengembangan Lanjut:** Memperbaiki sistem berjalan, menambah fitur, atau mengoptimalkan penggunaan algoritma ilmiah pada software yang sudah ada.\n        *   **Implementatif - Konstruksi:** Mengembangkan prototype yang sudah ada sebelumnya hingga menjadi sistem yang siap digunakan.\n\n3.  **Magang Non-Implementatif**\n    *   Fokus pada pengelolaan data dan proses bisnis tanpa melakukan coding/pengembangan sistem.\n    *   Terdiri atas 4 sub-jenis:\n        *   **Non-Implementatif Deskriptif:** Penggalian data melalui wawancara, kuesioner, atau observasi terkait isu/fenomena bisnis organisasi. Luaran berupa dokumen rekomendasi strategis.\n        *   **Non-Implementatif Analitik:** Menerapkan ilmu statistika untuk membuat hipotesis, penentuan variabel, pengambilan data, dan uji korelasi di tempat magang. Luaran berupa laporan hasil analisis objek/sistem.\n        *   **Non-Implementatif Pemodelan:** Mengikuti metodologi pemodelan data (seperti Data Mining / Business Intelligence) untuk menghasilkan model pengetahuan penunjang keputusan korporasi.\n        *   **Non-Implementatif Perancangan:** Menerapkan metode perancangan konseptual. Contoh: perancangan UI/UX sistem informasi, atau analisis kebutuhan aturan data (data analyst).",
+    "sources": [
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ BAB 2: TAHAPAN UTAMA & SKEMA PENYELESAI...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. LATAR BELAKANG MAGANG Magang adalah ...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"C. KLASIFIKASI BERDASARKAN JENIS KEGIATAN MAGANG 1. Magang Penelitian / Riset Dilakukan di lembaga riset, pusat studi, a...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- >= 6 Pengarang: Sejak sitasi pertama muncul langsung ditulis nama pengarang pertama diikuti \"et al.\". Contoh: (Harris ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"B. SISTEMATIKA DOKUMEN TUGAS AKHIR (SKRIPSI PENUH) 1. Bagian Awal:    - Halaman Muka Kulit Hardcover (Kertas linen abu-a...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- BAB I: PENDAHULUAN 1. Profil Perusahaan...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"- JIKA JENIS MAGANG = IMPLEMENTATIF:   1. Studi Kasus (a. Latar Belakang masalah software; b. Rumusan Masalah; c. Tujuan...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"3. Proses Telaah (*Peer-Review*): Naskah yang lolos penapisan awal dikirimkan ke Mitra Bestari (*Reviewer* / Penelaah) y...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Kata Pengantar (maksimal 3 halaman), Daftar Isi (format Table of Contents), Daftar Gambar, Daftar Tabel, Daftar Lampir...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"B. KLASIFIKASI BERDASARKAN UNIT TUJUAN (MITRA) Tempat magang yang dinilai layak dan memenuhi syarat diklasifikasikan men...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"1.2 KARAKTERISTIK UTAMA TUGAS AKHIR 1. Dihasilkan melalui penerapan Metode Ilmiah yang valid. 2. Mempunyai nilai manfaat...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"B. TUJUAN MAGANG BAGI MAHASISWA 1. Memperluas dan memantapkan kemampuan mahasiswa sebagai bekal memasuki dunia kerja yan...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Magang Non-Implementatif Fokus pada pengelolaan data dan proses bisnis tanpa melakukan coding/pengembangan sistem. Te...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"9. Aturan Kebahasaan & Penulisan Angka:    - Menggunakan Bahasa Indonesia baku (sesuai EYD/KBBI) dengan struktur kalimat...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"D. DAFTAR LAMPIRAN WAJIB PADA LAPORAN 1. Lembar realisasi kegiatan magang. 2. Salinan (copy) surat balasan/penerimaan re...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "bagaimana cara pengajuan topik tugas akhir"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, cara pengajuan topik tugas akhir adalah sebagai berikut:\n\n1.  Mahasiswa mengambil KRS Tugas Akhir.\n2.  Mengajukan 3 pilihan topik penelitian berdasarkan Roadmap Fakultas.\n3.  Pengajuan dilakukan melalui Formulir Pengajuan (Lampiran 2).",
+    "sources": [
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"D. DAFTAR LAMPIRAN WAJIB PADA LAPORAN 1. Lembar realisasi kegiatan magang. 2. Salinan (copy) surat balasan/penerimaan re...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ KATA PENGANTAR & TUJUAN UTAMA PANDUAN =...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ Penulisan sitasi teks dan susunan dafta...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"2. SEMINAR HASIL PENELITIAN / KOLOKIUM (Bobot Nilai: 60% dari Nilai Akhir Skripsi)    - Deskripsi: Sidang tertutup untuk...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- 1. Pengajuan Topik: Mahasiswa mengambil...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Kata Pengantar (maksimal 3 halaman), Daftar Isi (format Table of Contents), Daftar Gambar, Daftar Tabel, Daftar Lampir...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"4. Koreksi Kesalahan: Jika penulis menemukan kesalahan data fatal pada artikelnya yang telah terlanjur terbit, penulis b...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"7.2 ALUR PROSES PEER-REVIEW DAN PENERBITAN JURNAL 1. Penyiapan Naskah: Penulis wajib menyesuaikan artikel dengan ruang l...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"2. KETENTUAN KUTIPAN TIDAK LANGSUNG (Parafrase menggunakan bahasa sendiri)    - Hanya menuliskan nama belakang pengarang...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- BAB 5 PENUTUP: Kesimpulan objektif (menjawab tujuan bab 1 secara ringkas) dan Saran tindakan konkret (ditulis dalam be...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"8. Skema ini TIDAK BISA diambil jika mahasiswa sudah pernah mengikuti program MBKM sebanyak 2 kali. - Alur Prosedur Maga...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- >= 6 Pengarang: Sejak sitasi pertama muncul langsung ditulis nama pengarang pertama diikuti \"et al.\". Contoh: (Harris ...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Magang Non-Implementatif Fokus pada pengelolaan data dan proses bisnis tanpa melakukan coding/pengembangan sistem. Te...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "sistematika proposal skripsi"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, sistematika proposal skripsi adalah sebagai berikut:\n\n**A. SISTEMATIKA PROPOSAL SKRIPSI**\n\n1.  **Bagian Awal:**\n    *   Halaman Muka/Kulit softcover (Warna abu-abu bendera fakultas, judul spesifik maksimal 14 kata)\n    *   Halaman Judul (Kertas HVS)\n    *   Halaman Lembar Pengesahan (Lampiran 6)\n    *   Kata Pengantar (maksimal 2 halaman)\n    *   Daftar Isi\n    *   Daftar Gambar\n    *   Daftar Tabel\n\n2.  **Bagian Utama:**\n    *   **BAB 1 PENDAHULUAN:**\n        *   Latar belakang\n        *   Rumusan masalah\n        *   Batasan masalah\n        *   Tujuan\n        *   Manfaat (teoritis & praktis)\n        *   Metodologi penelitian\n        *   Sistematika penulisan\n        *   Tabel timeline jadwal penelitian\n    *   **BAB 2 LANDASAN TEORI:**\n        *   Teori-teori ilmiah penunjang\n        *   Review jurnal penelitian terdahulu (minimal menyajikan 5 referensi jurnal penelitian dalam bentuk tabel/narasi perbandingan)\n    *   **BAB 3 OBJEK DAN METODOLOGI PENELITIAN:**\n        *   Objek penelitian\n        *   Bagan alur metodologi penelitian yang diadopsi\n        *   Rancangan pengujian penelitian\n\n3.  **Bagian Akhir:**\n    *   Daftar Pustaka (Hanya memuat pustaka yang benar-benar dirujuk, mengutamakan jurnal mutakhir maksimal terbit 5 tahun terakhir)",
+    "sources": [
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ A. SISTEMATIKA PROPOSAL SKRIPSI 1. Bagi...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Kata Pengantar (maksimal 3 halaman), Daftar Isi (format Table of Contents), Daftar Gambar, Daftar Tabel, Daftar Lampir...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- BAB 5 PENUTUP: Kesimpulan objektif (menjawab tujuan bab 1 secara ringkas) dan Saran tindakan konkret (ditulis dalam be...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. STRUKTUR UTAMA LAPORAN 1. Bagian Awa...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"7.2 ALUR PROSES PEER-REVIEW DAN PENERBITAN JURNAL 1. Penyiapan Naskah: Penulis wajib menyesuaikan artikel dengan ruang l...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"D. DAFTAR LAMPIRAN WAJIB PADA LAPORAN 1. Lembar realisasi kegiatan magang. 2. Salinan (copy) surat balasan/penerimaan re...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- 1. Pengajuan Topik: Mahasiswa mengambil...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"B. SISTEMATIKA DOKUMEN TUGAS AKHIR (SKRIPSI PENUH) 1. Bagian Awal:    - Halaman Muka Kulit Hardcover (Kertas linen abu-a...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"2. KETENTUAN KUTIPAN TIDAK LANGSUNG (Parafrase menggunakan bahasa sendiri)    - Hanya menuliskan nama belakang pengarang...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Aturan Penomoran Halaman:    - Bagian Awal (Abstrak s.d Daftar Lampiran): Menggunakan Angka Romawi Kecil (i, ii, iii....\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"- JIKA JENIS MAGANG = IMPLEMENTATIF:   1. Studi Kasus (a. Latar Belakang masalah software; b. Rumusan Masalah; c. Tujuan...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"3. KETENTUAN STRUKTUR TEKNIS DAFTAR PUSTAKA    - Disusun alfabetis berdasarkan abjad nama belakang penulis utama, tanpa ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"7. Administrasi Yudisium: Menyerahkan berkas revisi ber-TTD lengkap, mengumpulkan 3 rangkap buku Tugas Akhir hardcover, ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"8. Aturan Penyajian Tabel dan Gambar:    - Peta, grafik, foto, bagan, diagram dikategorikan sebagai \"Gambar\".    - Judul...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- BAB I: PENDAHULUAN 1. Profil Perusahaan...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "tata cara penulisan dan layout tugas akhir"
+  }
+]

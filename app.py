@@ -1,6 +1,7 @@
 import streamlit as st
 import os
 import json
+import random
 from datetime import datetime
 from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -235,7 +236,6 @@ hr { border-color:rgba(139,92,246,0.18) !important; margin:10px 0 !important; }
 # ─────────────────────────────────────────────
 # 3. RECOMMENDED QUESTIONS (berdasarkan dokumen sumber)
 # ─────────────────────────────────────────────
-# Setiap topik punya 4 pertanyaan; ditampilkan 4 secara acak per konteks
 QUESTIONS_BY_TOPIC = {
     "kalender": [
         "Kapan batas akhir pengisian KRS Semester Genap 2025/2026?",
@@ -261,15 +261,18 @@ QUESTIONS_BY_TOPIC = {
         "Siapa saja dosen yang mengajar mata kuliah Machine Learning?",
         "Dosen mana yang mengajar Rekayasa Perangkat Lunak?",
     ],
+    "jadwal": [
+        "Kapan jadwal kelas mata kuliah Struktur Data?",
+        "Siapa yang mengajar kelas IF-4C di hari Senin?",
+        "Di ruang mana kelas Algoritma dan Struktur Data hari Selasa?",
+        "Jadwal mata kuliah yang diajar oleh Pak Adhi Rizal hari apa saja?",
+    ]
 }
 
-# Flat list urutan default (welcome screen): 1 dari tiap topik
-RECOMMENDED_QUESTIONS = [
-    QUESTIONS_BY_TOPIC["kalender"][0],
-    QUESTIONS_BY_TOPIC["magang"][0],
-    QUESTIONS_BY_TOPIC["ta"][0],
-    QUESTIONS_BY_TOPIC["dosen"][0],
-]
+# Mengambil 4 pertanyaan acak dari 5 topik yang ada untuk layar utama
+RECOMMENDED_QUESTIONS = random.sample(
+    [QUESTIONS_BY_TOPIC[t][0] for t in QUESTIONS_BY_TOPIC], 4
+)
 
 # Pool semua pertanyaan untuk followup acak
 ALL_QUESTIONS = [q for qs in QUESTIONS_BY_TOPIC.values() for q in qs]
@@ -293,7 +296,12 @@ def load_knowledge_base():
     vectorstore = FAISS.load_local(
         "vectorstore/faiss_index", embeddings, allow_dangerous_deserialization=True
     )
-    retriever = vectorstore.as_retriever(search_type="similarity", search_kwargs={"k": 10})
+    # Menggunakan pencarian similarity dengan k=20 untuk konteks yang lebih kaya
+    retriever = vectorstore.as_retriever(
+        search_type="similarity", 
+        search_kwargs={"k": 20}
+    )
+    # Gunakan Gemini versi stabil terbaru
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 
     ctx_prompt = ChatPromptTemplate.from_messages([
@@ -308,11 +316,15 @@ def load_knowledge_base():
 
     qa_prompt = ChatPromptTemplate.from_messages([
         ("system",
-         "Kamu adalah asisten akademik kampus yang cerdas dan ramah. "
+         "Kamu adalah asisten akademik resmi Fasilkom UNSIKA yang cerdas dan ramah. "
          "Gunakan HANYA potongan konteks dokumen berikut untuk menjawab pertanyaan mahasiswa. "
-         "Jika tidak ada di konteks, katakan: "
-         "'Maaf, saya tidak menemukan informasi tersebut di dalam buku pedoman kampus.' "
-         "Jangan mengarang jawaban dari luar dokumen.\n\nKonteks Dokumen:\n{context}"),
+         "ATURAN MENJAWAB:\n"
+         "1. Jika pertanyaan mengenai jadwal, sebutkan Hari, Jam (Sesi), Kelas, Mata Kuliah, Dosen, dan Ruang secara lengkap.\n"
+         "2. Jangan mencampuradukkan nama dosen dengan nomor telepon yang salah.\n"
+         "3. Jawab menggunakan bahasa Indonesia yang baik, terstruktur, dan mudah dibaca (gunakan bullet points jika perlu).\n"
+         "4. Jika informasi tidak ada di dalam teks konteks, katakan dengan tegas: "
+         "'Maaf, saya tidak menemukan informasi tersebut di dalam dokumen pedoman Fasilkom.' Jangan pernah berasumsi atau mengarang data.\n\n"
+         "Konteks Dokumen:\n{context}"),
         MessagesPlaceholder("chat_history"),
         ("human", "{input}"),
     ])
@@ -452,9 +464,8 @@ with st.sidebar:
 # 8. SUGGEST HELPER
 # ─────────────────────────────────────────────
 def show_suggestions(ctx="welcome"):
-    import random
     if ctx == "welcome":
-        qs = RECOMMENDED_QUESTIONS  # already 4
+        qs = RECOMMENDED_QUESTIONS 
     else:
         # exclude questions already asked
         asked = {m["content"] for m in st.session_state.messages if m["role"] == "user"}

@@ -1,0 +1,45 @@
+[
+  {
+    "role": "user",
+    "content": "halo"
+  },
+  {
+    "role": "assistant",
+    "content": "Halo! Saya asisten akademik resmi Fasilkom UNSIKA. Ada yang bisa saya bantu terkait pedoman Fasilkom?",
+    "sources": [
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ LAMPIRAN PROFIL LULUSAN & RANAH PROFESI...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ BAB 2: TAHAPAN UTAMA & SKEMA PENYELESAI...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"9. Aturan Kebahasaan & Penulisan Angka:    - Menggunakan Bahasa Indonesia baku (sesuai EYD/KBBI) dengan struktur kalimat...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"B. SISTEMATIKA DOKUMEN TUGAS AKHIR (SKRIPSI PENUH) 1. Bagian Awal:    - Halaman Muka Kulit Hardcover (Kertas linen abu-a...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "saya mau lihat daftar dosen fasilkom"
+  },
+  {
+    "role": "assistant",
+    "content": "Maaf, saya tidak menemukan informasi daftar dosen Fasilkom di dalam dokumen pedoman Fasilkom. Dokumen ini hanya menjelaskan kriteria dan tugas dosen pembimbing magang, serta format penulisan laporan.",
+    "sources": [
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- FASE B: PENYUSUNAN TUGAS AKHIR DAN SIDA...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Jurnal Online Tanpa DOI (Wajib mencantumkan URL home page jurnal):        Koo, D. J., Chitwoode, D. D., & Sanchez, J. ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"2. KETENTUAN KUTIPAN TIDAK LANGSUNG (Parafrase menggunakan bahasa sendiri)    - Hanya menuliskan nama belakang pengarang...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. KRITERIA DOSEN PEMBIMBING MAGANG (DP...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "siapa saja dosen fasilkom"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, berikut adalah beberapa dosen Fasilkom UNSIKA yang disebutkan:\n\n*   E. Haodudin Nurkifli, S.T., M.Cs.\n*   Garno, M.Kom.\n*   Hannie, S.Kom., MMSI.\n*   Intan Purnamasari, M.Kom.\n*   Iqbal Maulana, S.Si., M.Sc.\n*   Jajam Haerul Jaman, S.E., M.Kom.\n*   Kamal Prihandani, M.Kom.\n*   M. Jajuli, M.Si.",
+    "sources": [
+      "- **Daftar Dosen Fasilkom Unsika.txt**\n> *\"Dosen Fasilkom Unsika bernama E. Haodudin Nurkifli, S.T., M.Cs. memiliki nomor telepon 08999171682 dan NIDN 0003048503. ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ BAB 2: TAHAPAN UTAMA & SKEMA PENYELESAI...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Jurnal Online Tanpa DOI (Wajib mencantumkan URL home page jurnal):        Koo, D. J., Chitwoode, D. D., & Sanchez, J. ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"PANDUAN TUGAS AKHIR FAKULTAS ILMU KOMPUTER UNSIKA 2023 FAKULTAS ILMU KOMPUTER - UNIVERSITAS SINGAPERBANGSA KARAWANG  ===...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. KRITERIA DOSEN PEMBIMBING MAGANG (DP...\"*"
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "role": "user",
+    "content": "sebutkan semua dosen fasilkom unsika"
+  },
+  {
+    "role": "assistant",
+    "content": "Maaf, saya tidak menemukan informasi mengenai daftar semua dosen Fasilkom UNSIKA di dalam dokumen pedoman Fasilkom.",
+    "sources": [
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- FASE B: PENYUSUNAN TUGAS AKHIR DAN SIDA...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"4. Mahasiswa mengisi KRS sesuai daftar mata kuliah konversi atas persetujuan Dosen Wali.   5. Pelaksanaan: Mengikuti atu...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Jurnal Online Tanpa DOI (Wajib mencantumkan URL home page jurnal):        Koo, D. J., Chitwoode, D. D., & Sanchez, J. ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"2. KETENTUAN KUTIPAN TIDAK LANGSUNG (Parafrase menggunakan bahasa sendiri)    - Hanya menuliskan nama belakang pengarang...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ 1.1 PENGERTIAN TUGAS AKHIR (SKRIPSI) Tu...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. STRUKTUR UTAMA LAPORAN 1. Bagian Awa...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "siapa saja dosen fasilkom unsika"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, berikut adalah daftar dosen Fasilkom UNSIKA yang disebutkan:\n\n*   Ade Andri Hendriadi, S.Si., M.Kom.\n*   Adhi Rizal, MT.\n*   Agung Susilo Yudha Irawan, M.Kom.\n*   Aji Primajaya, S.Si., M.Kom.\n*   Apriade Voutama, M.Kom.\n*   Aries Suharso, S.Si., M.Kom.\n*   Arip Solehudin, M.Kom.\n*   Asep Jamaludin, S.Si., M.Kom.\n*   Azhari Ali Ridha, S.Kom., MMSI.\n*   H. Bagja Nugraha, ST., M.Kom.\n*   Betha Nurina Sari, M.Kom.\n*   Budi Arif Dermawan, M.Kom.\n*   Carudin, M.Kom.\n*   Chaerur Rozikin, M.Kom.\n*   Dadang Yusup, M.Kom.\n*   Didi Juardi, S.T., M.Kom.\n*   E. Haodudin Nurkifli, S.T., M.Cs.\n*   Garno, M.Kom.\n*   Hannie, S.Kom., MMSI.\n*   Intan Purnamasari, M.Kom.\n*   Iqbal Maulana, S.Si., M.Sc.\n*   Jajam Haerul Jaman, S.E., M.Kom.\n*   Kamal Prihandani, M.Kom.\n*   M. Jajuli, M.Si.\n*   Nina Sulistiyowati, S.T., M.Kom.\n*   Nono Heryana, M.Kom.\n*   Oman Komarudin, S.Si., M.Kom.\n*   Purwantoro, M.Kom.\n*   Ratna Mufidah, M.Kom.\n*   Rini Mayasari, M.Kom.\n*   Riza Ibnu Adam, M.Si.\n*   Siska, M.Kom.\n*   Sofi Defiyanti, M.Kom.\n*   Susilawati, M.Si.\n*   Taufik Ridwan, S.T., M.T.\n*   Tesa Nur Padilah, S.Si., M.Sc.\n*   Ultach Enri, M.Kom.\n*   Yuyun Umaidah, M.Kom.",
+    "sources": [
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ LAMPIRAN PROFIL LULUSAN & RANAH PROFESI...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- >= 6 Pengarang: Sejak sitasi pertama muncul langsung ditulis nama pengarang pertama diikuti \"et al.\". Contoh: (Harris ...\"*",
+      "- **Daftar Dosen Fasilkom Unsika.txt**\n> *\"Dosen Fasilkom Unsika bernama Ade Andri Hendriadi, S.Si., M.Kom. memiliki nomor telepon 081214992479 dan NIDN 0402047903...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ BAB 7: PENULISAN ARTIKEL ILMIAH & ETIKA...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Jurnal Online Tanpa DOI (Wajib mencantumkan URL home page jurnal):        Koo, D. J., Chitwoode, D. D., & Sanchez, J. ...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "siapa saja dosen fasilkom unsika beserta nomor teleponnya"
+  },
+  {
+    "role": "assistant",
+    "content": "Berdasarkan dokumen pedoman Fasilkom, berikut adalah daftar dosen Fasilkom UNSIKA beserta nomor teleponnya:\n\n*   **Ade Andri Hendriadi, S.Si., M.Kom.** - 081214992479\n*   **Adhi Rizal, MT.** - 085224502300\n*   **Agung Susilo Yudha Irawan, M.Kom.** - 087744361661\n*   **Aji Primajaya, S.Si., M.Kom.** - 081331718961\n*   **Apriade Voutama, M.Kom.** - 081261037595\n*   **Aries Suharso, S.Si., M.Kom.** - 081280722269\n*   **Arip Solehudin, M.Kom.** - 085794726601\n*   **Asep Jamaludin, S.Si., M.Kom.** - 081910201165\n*   **Azhari Ali Ridha, S.Kom., MMSI.** - 08129341022\n*   **H. Bagja Nugraha, ST., M.Kom.** - 08568333700\n*   **Betha Nurina Sari, M.Kom.** - 081553031989\n*   **Budi Arif Dermawan, M.Kom.** - 085716061430\n*   **Carudin, M.Kom.** - 085959592431\n*   **Chaerur Rozikin, M.Kom.** - 081514329822\n*   **Dadang Yusup, M.Kom.** - 089682725470\n*   **Didi Juardi, S.T., M.Kom.** - 082298234234\n*   **E. Haodudin Nurkifli, S.T., M.Cs.** - 08999171682\n*   **Garno, M.Kom.** - 085718333773\n*   **Hannie, S.Kom., MMSI.** - 083893376009\n*   **Intan Purnamasari, M.Kom.** - 082124472112\n*   **Iqbal Maulana, S.Si., M.Sc.** - 089631173316\n*   **Jajam Haerul Jaman, S.E., M.Kom.** - 081585339743\n*   **Kamal Prihandani, M.Kom.** - 081324369646\n*   **M. Jajuli, M.Si.** - 081213004170\n*   **Nina Sulistiyowati, S.T., M.Kom.** - 081221811122\n*   **Nono Heryana, M.Kom.** - 0816795221\n*   **Oman Komarudin, S.Si., M.Kom.** - 081212073393\n*   **Purwantoro, M.Kom.** - 085885637201\n*   **Ratna Mufidah, M.Kom.** - 08179643172\n*   **Rini Mayasari, M.Kom.** - 08561082077\n*   **Riza Ibnu Adam, M.Si.** - 085693194986\n*   **Siska, M.Kom.** - 087879063310\n*   **Sofi Defiyanti, M.Kom.** - 083899671007\n*   **Susilawati, M.Si.** - 085624438817\n*   **Taufik Ridwan, S.T., M.T.** - 085774650670\n*   **Tesa Nur Padilah, S.Si., M.Sc.** - 085223259209\n*   **Ultach Enri, M.Kom.** - 081310013194\n*   **Yuyun Umaidah, M.Kom.** - 081213565469",
+    "sources": [
+      "- **Daftar Dosen Fasilkom Unsika.txt**\n> *\"Dosen Fasilkom Unsika bernama Ade Andri Hendriadi, S.Si., M.Kom. memiliki nomor telepon 081214992479 dan NIDN 0402047903...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- >= 6 Pengarang: Sejak sitasi pertama muncul langsung ditulis nama pengarang pertama diikuti \"et al.\". Contoh: (Harris ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"================================================================================ BAB 3: TATA KERJA OPERASIONAL DAN ADMIN...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"- Jurnal Online Tanpa DOI (Wajib mencantumkan URL home page jurnal):        Koo, D. J., Chitwoode, D. D., & Sanchez, J. ...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ LAMPIRAN PROFIL LULUSAN & RANAH PROFESI...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "jadwal kelas SI 6B apa saja?"
+  },
+  {
+    "role": "assistant",
+    "content": "Berikut adalah jadwal untuk kelas SI-6B:\n\n*   **Hari:** Kamis\n    *   **Jam (Sesi):** 12.30-15.00 (Sesi 3)\n    *   **Mata Kuliah:** Sistem Cerdas\n    *   **Dosen:** Kamal Prihandani\n    *   **Ruang:** L3 Lab Lanjut 1\n*   **Hari:** Kamis\n    *   **Jam (Sesi):** 15.00-17.30 (Sesi 4)\n    *   **Mata Kuliah:** Komputasi Awan\n    *   **Dosen:** Agung\n    *   **Ruang:** L3 Lab Lanjut 1\n*   **Hari:** Jumat\n    *   **Jam (Sesi):** 13.00-15.30 (Sesi 3)\n    *   **Mata Kuliah:** Technopreneur\n    *   **Dosen:** Hannie\n    *   **Ruang:** L4 R.80",
+    "sources": [
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari KAMIS SESI 3 (12.30-15.00), Kelas: SI-6B, Mata Kuliah: Sistem Cerdas, Dosen: Kamal Prihandani, Ruang: L3 Lab...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Sanksi & Ketentuan Sidang Proposal:     - Mahasiswa wajib hadir 15 menit sebelum sidang memakai baju putih, jas/blaze...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- - Deskripsi: Magang bersertifikat resmi...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: SEMESTER GENAP 2025/2026. Keterangan: 8-19 Juli 2026 - Konfirmasi dan Entri persyaratan sistem inform...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "jadwal kelas hari senin apa saja?"
+  },
+  {
+    "role": "assistant",
+    "content": "Maaf, saya tidak menemukan informasi jadwal untuk hari Senin di dalam dokumen pedoman Fasilkom.",
+    "sources": [
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari RABU SESI 4 (15.00-17.30), Kelas: IF-4C, Mata Kuliah: Analisis Desain Algoritma, Dosen: Intan Purnamasari, R...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Sanksi & Ketentuan Sidang Proposal:     - Mahasiswa wajib hadir 15 menit sebelum sidang memakai baju putih, jas/blaze...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: MINGGU PERKULIAHAN SEMESTER GASAL 2025/2026. Keterangan: Minggu 2 - 13-17 Oktober 2025 Kategori Kalen...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- KETENTUAN KONVERSI 20 SKS PADA MAGANG M...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"8. Skema ini TIDAK BISA diambil jika mahasiswa sudah pernah mengikuti program MBKM sebanyak 2 kali. - Alur Prosedur Maga...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "kapan jadwal kelas matkul struktur data"
+  },
+  {
+    "role": "assistant",
+    "content": "Maaf, saya tidak menemukan informasi jadwal mata kuliah Struktur Data di dalam dokumen pedoman Fasilkom.",
+    "sources": [
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: SEMESTER GENAP 2025/2026. Keterangan: 8-19 Juli 2026 - Konfirmasi dan Entri persyaratan sistem inform...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- 1. Pengajuan Topik: Mahasiswa mengambil...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari RABU SESI 4 (15.00-17.30), Kelas: IF-4C, Mata Kuliah: Analisis Desain Algoritma, Dosen: Intan Purnamasari, R...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. DESKRIPSI DAN RUANG LINGKUP Ruang li...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"8. Skema ini TIDAK BISA diambil jika mahasiswa sudah pernah mengikuti program MBKM sebanyak 2 kali. - Alur Prosedur Maga...\"*"
+    ]
+  }
+]

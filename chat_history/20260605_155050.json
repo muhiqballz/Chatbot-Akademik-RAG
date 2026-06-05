@@ -1,0 +1,60 @@
+[
+  {
+    "role": "user",
+    "content": "jadwal kelas SI-6B apa saja"
+  },
+  {
+    "role": "assistant",
+    "content": "Berikut adalah jadwal untuk kelas SI-6B:\n\n*   **Hari Senin**\n    *   **Sesi 3 (12.30-14.10)**\n        *   Mata Kuliah: Karya Tulis Ilmiah\n        *   Dosen: Apriade\n        *   Ruang: L4 R.79\n    *   **Sesi 4 (14.10-17.30)**\n        *   Mata Kuliah: IIMK\n        *   Dosen: Apriade\n        *   Ruang: L4 R.77\n*   **Hari Kamis**\n    *   **Sesi 3 (12.30-15.00)**\n        *   Mata Kuliah: Sistem Cerdas\n        *   Dosen: Kamal Prihandani\n        *   Ruang: L3 Lab Lanjut 1\n    *   **Sesi 4 (15.00-17.30)**\n        *   Mata Kuliah: Komputasi Awan\n        *   Dosen: Agung\n        *   Ruang: L3 Lab Lanjut 1\n*   **Hari Jumat**\n    *   **Sesi 3 (13.00-15.30)**\n        *   Mata Kuliah: Technopreneur\n        *   Dosen: Hannie\n        *   Ruang: L4 R.80",
+    "sources": [
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 4 (14.10-17.30), Kelas: SI-2A, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari KAMIS SESI 3 (12.30-15.00), Kelas: SI-6B, Mata Kuliah: Sistem Cerdas, Dosen: Kamal Prihandani, Ruang: L3 Lab...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari RABU SESI 4 (15.00-17.30), Kelas: IF-4C, Mata Kuliah: Analisis Desain Algoritma, Dosen: Intan Purnamasari, R...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 1 (07.30-09.10), Kelas: SI-2C, Mata Kuliah: Belum ditentukan, Dosen: Iwan Ridwan, Ruang: L4 R.75 ...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SELASA SESI 4 (15.00-17.30), Kelas: SI-4D, Mata Kuliah: Keamanan Sistem Informasi, Dosen: Nono, Ruang: L4 R....\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"4. Mahasiswa mengisi KRS sesuai daftar mata kuliah konversi atas persetujuan Dosen Wali.   5. Pelaksanaan: Mengikuti atu...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- - Deskripsi: Magang mandiri berdurasi p...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: SEMESTER GENAP 2025/2026. Keterangan: 8-19 Juli 2026 - Konfirmasi dan Entri persyaratan sistem inform...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"8. Skema ini TIDAK BISA diambil jika mahasiswa sudah pernah mengikuti program MBKM sebanyak 2 kali. - Alur Prosedur Maga...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. DESKRIPSI DAN RUANG LINGKUP Ruang li...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- 1. Pengajuan Topik: Mahasiswa mengambil...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"4. Persyaratan Akademik & Administrasi Sidang Kolokium:    - Telah lulus seluruh mata kuliah wajib kurikulum (total 138 ...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"1.3 PERSYARATAN AKADEMIK PENYUSUNAN TUGAS AKHIR Mahasiswa yang berhak menyusun tugas akhir wajib memenuhi kriteria berik...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Sanksi & Ketentuan Sidang Proposal:     - Mahasiswa wajib hadir 15 menit sebelum sidang memakai baju putih, jas/blaze...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "jadwal kelas hari senin apa saja ?"
+  },
+  {
+    "role": "assistant",
+    "content": "Berikut adalah jadwal kelas untuk hari Senin:\n\n*   **Hari Senin Sesi 1 (07.30-09.10)**\n    *   Kelas: SI-2C, Mata Kuliah: Belum ditentukan, Dosen: Iwan Ridwan, Ruang: L4 R.75\n    *   Kelas: SI-2A, Mata Kuliah: Belum ditentukan, Dosen: Iwan Ridwan, Ruang: L4 R.75\n    *   Kelas: IF-4C, Mata Kuliah: Rekayasa Perangkat Lunak, Dosen: Oman Komarudin, Ruang: L4 R.76\n    *   Kelas: IF-4B, Mata Kuliah: Embedded Intelligent Systems, Dosen: Irfan Sriyono Putro, Ruang: L4 R.77\n    *   Kelas: IF-2B, Mata Kuliah: Statistika dan Probabilitas, Dosen: Iqbal Maulana, Ruang: L4 R.78\n    *   Kelas: IF-6A, Mata Kuliah: Manajemen Proyek Perangkat Lunak, Dosen: Rini Mayasari, Ruang: L4 R.79\n    *   Kelas: IF-2A, Mata Kuliah: Pemrograman Berorientasi Objek, Dosen: Purwantoro, Ruang: L3 Lab Dasar 1\n    *   Kelas: IF-4E, Mata Kuliah: Sistem Operasi, Dosen: Agung Susilo Yudha Irawan, Ruang: L3 Lab Dasar 2\n    *   Kelas: IF-6B, Mata Kuliah: Machine Learning, Dosen: Aries Suharso, Ruang: L3 Lab Lanjut 1\n    *   Kelas: IF-6D, Mata Kuliah: Machine Learning, Dosen: Sofi Defiyanti, Ruang: L3 Lab Lanjut 2\n\n*   **Hari Senin Sesi 2 (10.00-12.30)**\n    *   Kelas: IF-2C, Mata Kuliah: Struktur Data, Dosen: Asep Jamaludin, Ruang: L4 R.76\n    *   Kelas: IF-4A, Mata Kuliah: Embedded Intelligent Systems, Dosen: Purwantoro, Ruang: L4 R.77\n    *   Kelas: SI-4A, Mata Kuliah: Supply Chain Management, Dosen: Khusaeri, Ruang: L4 R.78\n    *   Kelas: IF-6B, Mata Kuliah: Manajemen Proyek Perangkat Lunak, Dosen: Rini Mayasari, Ruang: L4 R.79\n    *   Kelas: SI-4C, Mata Kuliah: Bisnis Intelegen, Dosen: Siska, Ruang: L4 R.80\n    *   Kelas: SI-2C, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3 Lab Dasar 1\n    *   Kelas: IF-6E, Mata Kuliah: Machine Learning, Dosen: Sofi Defiyanti, Ruang: L3 Lab Dasar 2\n    *   Kelas: IF-4B, Mata Kuliah: Pemrograman Berbasis Web, Dosen: Kamal Prihandani, Ruang: L3 Lab Lanjut 1\n    *   Kelas: IF-6C, Mata Kuliah: Machine Learning, Dosen: Aries Suharso, Ruang: L3 Lab Lanjut 2\n    *   Kelas: IF-2B, Mata Kuliah: Budaya Bangsa, Dosen: Dr. Umi Nuraini, Ruang: L4 R.75\n\n*   **Hari Senin Sesi 3 (12.30-14.10)**\n    *   Kelas: IF-2A, Mata Kuliah: Budaya Bangsa, Dosen: Dr. Umi Nuraini, Ruang: L4 R.75\n    *   Kelas: SI-4B, Mata Kuliah: Bisnis Intelegen, Dosen: Siska, Ruang: L4 R.76\n    *   Kelas: SI-4C, Mata Kuliah: Supply Chain Management, Dosen: Khusaeri, Ruang: L4 R.77\n    *   Kelas: IF-2C, Mata Kuliah: Statistika dan Probabilitas, Dosen: Iqbal Maulana, Ruang: L4 R.78\n    *   Kelas: SI-6B, Mata Kuliah: Karya Tulis Ilmiah, Dosen: Apriade, Ruang: L4 R.79\n    *   Kelas: IF-6PIL A, Mata Kuliah: Big Data, Dosen: Ratna Mufidah, Ruang: L4 R.80\n    *   Kelas: IF-4D, Mata Kuliah: Sistem Operasi, Dosen: Agung Susilo Yudha Irawan, Ruang: L3 Lab Dasar 1\n    *   Kelas: IF-4F, Mata Kuliah: Pemrograman Berbasis Web, Dosen: Dadang Yusup, Ruang: L3 Lab Dasar 2\n    *   Kelas: SI-2B, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3 Lab Lanjut 1\n    *   Kelas: SI-4D, Mata Kuliah: MLTI, Dosen: Bagja, Ruang: L3 Lab Lanjut 2\n\n*   **Hari Senin Sesi 4 (14.10-17.30)**\n    *   Kelas: SI-2A, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3 Lab Lanjut 1\n    *   Kelas: SI-4B, Mata Kuliah: Jaringan, Dosen: Azhari, Ruang: L3 Lab Lanjut 2\n    *   Kelas: IF-2C, Mata Kuliah: Pancasila, Dosen: R. Bagus Irawan, Ruang: L4 R.75\n    *   Kelas: IF-2A, Mata Kuliah: Bahasa Indonesia, Dosen: Dewi Herlina Sugiarti, Ruang: L4 R.75\n    *   Kelas: SI-2C, Mata Kuliah: Communication Skill, Dosen: Khusaeri, Ruang: L4 R.79 & L1 R.81\n    *   Kelas: SI-4C, Mata Kuliah: Keamanan Sistem, Dosen: Nono, Ruang: L4 R.76\n    *   Kelas: SI-6B, Mata Kuliah: IIMK, Dosen: Apriade, Ruang: L4 R.77\n    *   Kelas: IF-6PIL A, Mata Kuliah: Business Intelligence, Dosen: Aji Primajaya, Ruang: L4 R.79\n    *   Kelas: IF-4F, Mata Kuliah: Sistem Operasi, Dosen: Agung Susilo Yudha Irawan, Ruang: L3 Lab Dasar 1\n    *   Kelas: IF-6C, Mata Kuliah: Pengolahan Citra Digital, Dosen: Chaerur Rozikin, Ruang: L3 Lab Dasar 2",
+    "sources": [
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari RABU SESI 4 (15.00-17.30), Kelas: IF-4C, Mata Kuliah: Analisis Desain Algoritma, Dosen: Intan Purnamasari, R...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 4 (14.10-17.30), Kelas: SI-2A, Mata Kuliah: Algoritma dan Struktur Data, Dosen: Taufik, Ruang: L3...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari KAMIS SESI 3 (12.30-15.00), Kelas: SI-6B, Mata Kuliah: Sistem Cerdas, Dosen: Kamal Prihandani, Ruang: L3 Lab...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SENIN SESI 1 (07.30-09.10), Kelas: SI-2C, Mata Kuliah: Belum ditentukan, Dosen: Iwan Ridwan, Ruang: L4 R.75 ...\"*",
+      "- **Jadwal Kelas Fasilkom Unsika.txt**\n> *\"Jadwal hari SELASA SESI 4 (15.00-17.30), Kelas: SI-4D, Mata Kuliah: Keamanan Sistem Informasi, Dosen: Nono, Ruang: L4 R....\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: SEMESTER GENAP 2025/2026. Keterangan: 8-19 Juli 2026 - Konfirmasi dan Entri persyaratan sistem inform...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: MINGGU PERKULIAHAN SEMESTER GASAL 2025/2026. Keterangan: Minggu 2 - 13-17 Oktober 2025 Kategori Kalen...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"3. Tata Usaha (TU) memberikan nomor surat maksimal 3 hari kerja. Mahasiswa mengedit PDF untuk memasukkan nomor surat, me...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"4. Mahasiswa mengisi KRS sesuai daftar mata kuliah konversi atas persetujuan Dosen Wali.   5. Pelaksanaan: Mengikuti atu...\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: PRASYARAT SEMESTER GASAL 2025/2026. Keterangan: 25 Juli 2025 - Yudisium kedua wisuda periode Septembe...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Sanksi & Ketentuan Sidang Proposal:     - Mahasiswa wajib hadir 15 menit sebelum sidang memakai baju putih, jas/blaze...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"-------------------------------------------------------------------------------- KETENTUAN KONVERSI 20 SKS PADA MAGANG M...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"5. Ketentuan Pelaksanaan Ujian Kolokium:    - Sidang bersifat tertutup, diuji oleh 1 Ketua Sidang dan 3 Anggota Penguji....\"*",
+      "- **Kalender Akademik Unsika.txt**\n> *\"Kategori Kalender: PENERIMAAN MAHASISWA BARU TAHUN AKADEMIK 2026/2027. Keterangan: 04 Feb - 18 Feb 2026 - Pendaftaran SN...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"================================================================================ A. DESKRIPSI DAN RUANG LINGKUP Ruang li...\"*",
+      "- **Panduan Magang Sistem Informasi Unsika.txt**\n> *\"8. Skema ini TIDAK BISA diambil jika mahasiswa sudah pernah mengikuti program MBKM sebanyak 2 kali. - Alur Prosedur Maga...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"6. Revisi Proposal: Batas waktu maksimal penyelesaian revisi dan pengumpulan dokumen pasca-sidang adalah 14 hari kerja (...\"*",
+      "- **Panduan Tugas Akhir Fasilkom Unsika.txt**\n> *\"-------------------------------------------------------------------------------- 1. Pengajuan Topik: Mahasiswa mengambil...\"*"
+    ]
+  },
+  {
+    "role": "user",
+    "content": "jadwal kelas mata kuliah struktur data"
+  }
+]
